@@ -13,6 +13,9 @@ elseif platform.is_win or platform.is_linux then
 end
 
 local keys = {
+  -- backdrop --
+  { key = "n", mods = "CTRL|ALT", action = act.EmitEvent("cycle-backdrop") },
+
   -- misc/useful --
   { key = "F1", mods = "NONE", action = "ActivateCopyMode" },
   { key = "F2", mods = "NONE", action = act.ActivateCommandPalette },

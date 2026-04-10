@@ -2,6 +2,27 @@ local wezterm = require("wezterm")
 local colors = require("colors.custom")
 -- local fonts = require('config.fonts')
 
+local backdrop_dir = wezterm.config_dir .. "/backdrops"
+
+wezterm.GLOBAL.backdrop_index = wezterm.GLOBAL.backdrop_index or 1
+
+wezterm.on("cycle-backdrop", function(window)
+  local backdrops = wezterm.glob(backdrop_dir .. "/*")
+  if #backdrops == 0 then return end
+  wezterm.GLOBAL.backdrop_index = (wezterm.GLOBAL.backdrop_index % #backdrops) + 1
+  window:set_config_overrides({
+    background = {
+      { source = { File = backdrops[wezterm.GLOBAL.backdrop_index] } },
+      {
+        source = { Color = "#1A1B26" },
+        height = "100%",
+        width = "100%",
+        opacity = 0.95,
+      },
+    },
+  })
+end)
+
 return {
   term = "xterm-256color",
   animation_fps = 60,
