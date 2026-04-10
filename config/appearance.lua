@@ -2,31 +2,6 @@ local wezterm = require("wezterm")
 local colors = require("colors.custom")
 -- local fonts = require('config.fonts')
 
-local function pick_backdrop()
-  local backdrop_dir = wezterm.config_dir .. "/backdrops"
-  local entries = wezterm.read_dir(backdrop_dir)
-
-  local candidates = {}
-
-  for _, path in ipairs(entries) do
-    local lower = path:lower()
-    if lower:match("%.jpe?g$") or lower:match("%.png$") or lower:match("%.webp$") or lower:match("%.gif$") or lower:match("%.bmp$") then
-      table.insert(candidates, path)
-    end
-  end
-
-  table.sort(candidates)
-
-  if #candidates == 0 then
-    return backdrop_dir .. "/space.jpg"
-  end
-
-  math.randomseed(os.time())
-  return candidates[math.random(#candidates)]
-end
-
-local backdrop = pick_backdrop()
-
 return {
   term = "xterm-256color",
   animation_fps = 60,
@@ -48,7 +23,7 @@ return {
   },
   background = {
     {
-      source = { File = backdrop },
+      source = { File = wezterm.config_dir .. "/backdrops/2.jpg" },
     },
     {
       source = { Color = "#1A1B26" },
